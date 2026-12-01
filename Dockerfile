@@ -37,6 +37,9 @@ WORKDIR /app
 # dependencias embebidas de npm (brace-expansion, undici, ...) no viajen en la imagen final.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
+# CVE-2026-124709 (openssl): se puede borrar cuando el digest pineado de la base ya traiga el fix.
+RUN apk upgrade --no-cache libcrypto3 libssl3
+
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
 COPY --from=builder --chown=node:node /app/dist ./dist
 COPY --chown=node:node package.json ./
