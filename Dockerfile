@@ -1,4 +1,4 @@
-FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS builder
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS builder
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ RUN pnpm run build
 
 # Etapa separada para las dependencias de producción: server/index.js solo necesita "express" en
 # runtime, no todo devDependencies (vite, vitest, eslint, ...) que sí hacen falta para el build.
-FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS deps
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS deps
 
 WORKDIR /app
 RUN npm install -g pnpm@11.14.0
@@ -29,7 +29,7 @@ RUN pnpm install --frozen-lockfile --prod
 # nada corriendo del otro lado) — la app en producción quedaba sirviendo solo el frontend estático,
 # sin backend real. Correr server/index.js directo acá es la forma mínima de tener un solo proceso
 # que sirva ambas cosas, sin agregar un segundo servicio en Railway ni reintroducir nginx como proxy.
-FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392
 
 WORKDIR /app
 
